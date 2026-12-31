@@ -2218,9 +2218,8 @@
     });
   }
 
-  // ── v7: 신청서 자동 접수 (Web3Forms → Gmail) ──
-  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-  const WEB3FORMS_ACCESS_KEY = "7a288f09-8f06-4eec-bedf-55f3f7c56748";
+  // ── v7: 신청서 자동 접수 (Formspree → Gmail) ──
+  const FORM_ENDPOINT = "https://formspree.io/f/myejvjqq";
   const TOSS_BANK_ACCOUNT = "100049542486";
   const TOSS_BANK_ACCOUNT_PRETTY = "1000-4954-2486";
   const makeOrderBtn = document.getElementById("makeOrderBtn");
@@ -2357,10 +2356,9 @@
 
     const submittedAt = nowKst();
     const payload = {
-      access_key: WEB3FORMS_ACCESS_KEY,
-      subject: "[정담사주] 신규 신청 — " + o.productName + " / " + o.name,
-      from_name: "정담사주 신청서",
-      replyto: o.email,
+      _subject: "[정담사주] 신규 신청 — " + o.productName + " / " + o.name,
+      _replyto: o.email,
+      email: o.email,
       "상품": o.productName,
       "금액": o.price,
       "이름": o.name,
@@ -2383,15 +2381,23 @@
     let ok = false;
     let failMsg = "";
     try {
-      const res = await fetch(WEB3FORMS_ENDPOINT, {
+      const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(payload)
       });
       let data = null;
       try { data = await res.json(); } catch (e) {}
-      ok = res.ok && !!data && (data.success === true || data.success === "true");
-      if (!ok) failMsg = (data && data.message) ? String(data.message) : ("HTTP " + res.status);
+      ok = res.ok && !!data && (data.ok === true || data.next != null || data.success === true);
+      if (!ok) {
+        if (data && Array.isArray(data.errors) && data.errors.length) {
+          failMsg = data.errors.map(function (er) { return (er && er.message) ? er.message : String(er); }).join(" / ");
+        } else if (data && data.error && data.error.message) {
+          failMsg = data.error.message;
+        } else {
+          failMsg = "HTTP " + res.status;
+        }
+      }
     } catch (e) {
       failMsg = (e && e.message) ? e.message : "network error";
     }

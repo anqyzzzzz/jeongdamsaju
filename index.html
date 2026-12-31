@@ -307,6 +307,7 @@
     font-weight: 700;
     color: var(--ivory);
     margin: 0;
+    word-break: keep-all;
   }
   .badge {
     display: inline-block;
@@ -699,6 +700,7 @@
     margin: 8px 0 0;
     font-size: 12.5px;
     line-height: 1.5;
+    white-space: pre-line;
     color: var(--gold);
     font-weight: 600;
     text-align: center;
@@ -2265,8 +2267,8 @@
     copyText(TOSS_BANK_ACCOUNT).then((ok) => {
       if (!msgEl) return;
       msgEl.textContent = ok
-        ? "✅ 토스뱅크 계좌번호(" + TOSS_BANK_ACCOUNT_PRETTY + ")가 복사됐어요! 은행 앱에 붙여넣어 송금해 주세요."
-        : "계좌번호: 토스뱅크 " + TOSS_BANK_ACCOUNT_PRETTY + " (길게 눌러 직접 복사해 주세요)";
+        ? "✅ 토스뱅크 계좌번호(" + TOSS_BANK_ACCOUNT_PRETTY + ")가 복사됐어요!\n은행 앱에 붙여넣어 송금해 주세요."
+        : "계좌번호: 토스뱅크 " + TOSS_BANK_ACCOUNT_PRETTY + "\n(길게 눌러 직접 복사해 주세요)";
       msgEl.classList.add("show");
     });
   }

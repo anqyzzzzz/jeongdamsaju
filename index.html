@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="jd-version" content="v5">
+<meta name="jd-version" content="v7">
 <title>정담사주 · 2027 정미년 정밀 풀이</title>
 <script>
   /* v4: 세션당 1회 오프닝 · prefers-reduced-motion이면 처음부터 건너뜀 (첫 페인트 전에 판단) */
@@ -566,7 +566,169 @@
   }
   .trust-notes b { color: var(--ivory); }
 
-  /* ── v5: 솔직 후기 (카톡 채널을 거치지 않고 이메일 답장으로 접수 · 가짜 후기 없음) ── */
+  /* ── v7: 자동 접수 완료 카드 · 계좌이체 복사 · 폼 오류 ── */
+  .field .opt { color: var(--muted); font-weight: 500; font-size: 11.5px; margin-left: 4px; }
+  .field-hint { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .form-error {
+    display: none;
+    margin-top: 2px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(212, 123, 134, 0.14);
+    border: 1px solid rgba(212, 123, 134, 0.55);
+    color: #ffc9d0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .form-error.show { display: block; }
+  .success-card {
+    display: none;
+    padding: 16px 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(216, 180, 108, 0.9);
+    background: linear-gradient(160deg, rgba(216, 180, 108, 0.24) 0%, rgba(216, 180, 108, 0.09) 55%, rgba(22, 29, 48, 0.92) 100%);
+    box-shadow: 0 10px 30px rgba(216, 180, 108, 0.2), inset 0 1px 0 rgba(255, 241, 205, 0.28);
+  }
+  .success-card.show {
+    display: block;
+    animation: resultReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .success-title {
+    margin: 0;
+    font-family: "Hahmlet", "Gowun Batang", "Noto Serif KR", serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #f6dfa8;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .success-desc {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ivory);
+    word-break: keep-all;
+  }
+  .success-summary {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    background: rgba(11, 16, 27, 0.55);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ivory);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .success-arrow {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f6dfa8;
+    letter-spacing: 0.2px;
+  }
+  .btn-toss.emphasis {
+    animation: tossEmph 1.5s ease-in-out infinite;
+  }
+  @keyframes tossEmph {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(216, 180, 108, 0), 0 8px 26px rgba(49, 130, 246, 0.42); }
+    50% { box-shadow: 0 0 0 5px rgba(216, 180, 108, 0.4), 0 10px 30px rgba(49, 130, 246, 0.6); }
+  }
+  .bank-card {
+    margin-top: 12px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: rgba(11, 16, 27, 0.6);
+    text-align: center;
+  }
+  .bank-card-label {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .bank-card-no {
+    margin: 5px 0 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ivory);
+    letter-spacing: 0.2px;
+  }
+  .bank-card-no b { color: var(--gold); }
+  .btn-copy-acct {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(216, 180, 108, 0.55);
+    background: rgba(216, 180, 108, 0.1);
+    color: var(--ivory);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-copy-acct:active { transform: scale(0.985); }
+  .btn-copy-helper {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 6px 8px;
+    border: none;
+    background: none;
+    color: #9fb0d4;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  .copy-acct-msg {
+    display: none;
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--gold);
+    font-weight: 600;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .copy-acct-msg.show { display: block; }
+  .bank-card-hint {
+    margin: 9px 0 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .btn-fallback-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ivory);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ── v5: 솔직 후기 (이메일 답장으로 접수 · 가짜 후기 없음) ── */
   .review-empty {
     margin-top: 14px;
     padding: 18px 16px 16px;
@@ -1610,13 +1772,15 @@
       </div>
 
       <a class="btn-toss btn-toss-sm" id="tossQuickBtn" href="supertoss://send?amount=9900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 9,900원 송금 →</a>
+      <button type="button" class="btn-copy-helper" id="copyAcctQuickBtn">토스 앱이 없으신가요? 토스뱅크 계좌번호 복사</button>
+      <p class="copy-acct-msg" id="copyAcctMsgQuick" role="status" aria-live="polite"></p>
     </section>
 
     <div class="divider">상세 신청서 작성</div>
 
     <section class="panel" id="orderSection" aria-label="1:1 맞춤 리포트 상세 신청서">
       <h2 class="panel-title">생년월일시 · 궁금한 내용 입력</h2>
-      <p class="panel-desc">아래 내용을 작성하시면 카카오톡 전송용 신청서가 자동으로 정리됩니다.</p>
+      <p class="panel-desc">아래 내용을 작성해 제출하시면 <b style="color:var(--gold)">바로 접수</b>되며, 입금 확인 후 24시간 이내에 이메일로 맞춤 PDF 리포트가 발송됩니다.</p>
 
       <div class="app-form">
         <div class="form-row">
@@ -1703,8 +1867,14 @@
         </div>
 
         <div class="field">
-          <label for="custEmail">리포트 받을 이메일 (또는 카톡 ID)</label>
-          <input id="custEmail" type="text" placeholder="예: example@naver.com">
+          <label for="custEmail">리포트 받을 이메일<span class="req">*</span></label>
+          <input id="custEmail" type="email" inputmode="email" autocomplete="email" placeholder="예: example@naver.com">
+          <p class="field-hint">여기로 접수 확인과 리포트 PDF가 발송돼요.</p>
+        </div>
+
+        <div class="field">
+          <label for="depositorName">입금자명 <span class="opt">(신청 이름과 다를 경우만)</span></label>
+          <input id="depositorName" name="depositorName" type="text" placeholder="예: 홍길동 (같으면 비워 두세요)">
         </div>
 
         <label class="consent-row">
@@ -1712,17 +1882,35 @@
           <span><b>[필수] 안내 및 환불 규정 동의</b> — 1:1 맞춤 디지털 리포트 특성상 <b>제작 시작 후 단순 변심·해석 차이에 의한 환불이 불가</b>하며, 입력 정보는 전달 후 7일 이내 파기됨을 확인했습니다.</span>
         </label>
 
-        <button type="button" class="btn-primary" id="makeOrderBtn">신청서 한눈에 정리하기</button>
+        <button type="button" class="btn-primary" id="makeOrderBtn">📩 신청서 제출하기</button>
+        <div class="form-error" id="formError" role="alert"></div>
+
+        <div class="success-card" id="orderSuccess" role="status" aria-live="polite">
+          <p class="success-title">✅ 신청서가 정상 접수됐어요!</p>
+          <p class="success-desc">아래 토스 송금 버튼으로 입금해 주시면, 입금 확인 후 24시간 안에 입력하신 이메일로 PDF 리포트가 발송됩니다.</p>
+          <div class="success-summary" id="successSummary"></div>
+          <p class="success-arrow">👇 입금은 아래 버튼으로</p>
+        </div>
+
         <div class="copy-preview" id="copyPreview"></div>
         <div class="copy-status" id="copyStatus"></div>
+        <button type="button" class="btn-fallback-copy" id="copyFallbackBtn" style="display:none">📋 신청서 텍스트 복사</button>
 
         <a class="btn-toss" id="tossPayBtn" href="supertoss://send?amount=9900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 9,900원 바로 송금하기</a>
-        <p class="toss-note">모바일에서 누르면 토스 앱 송금 화면이 금액이 채워진 채로 바로 열려요. (PC에서는 카톡 1:1 채널로 문의해 주세요)</p>
+        <p class="toss-note">모바일에서 누르면 토스 앱 송금 화면이 금액이 채워진 채로 바로 열려요.</p>
+
+        <div class="bank-card" id="bankTransferCard">
+          <p class="bank-card-label">토스 앱이 없으신가요? 계좌이체로 보내 주세요</p>
+          <p class="bank-card-no">토스뱅크 · <b>1000-4954-2486</b></p>
+          <button type="button" class="btn-copy-acct" id="copyAcctBtn">📋 계좌번호 복사</button>
+          <p class="copy-acct-msg" id="copyAcctMsg" role="status" aria-live="polite"></p>
+          <p class="bank-card-hint">입금 확인 후 입력하신 이메일로 '입금 확인 · 제작 시작' 안내 메일을 먼저 보내 드려요! (24시간 내 PDF 발송)</p>
+        </div>
       </div>
 
       <div class="trust-notes">
         <b>안내 및 환불 규정</b><br>
-        · <b>전달</b>: 입금 확인 후 24시간 이내 PDF·링크 발송<br>
+        · <b>전달</b>: 입금 확인 후 24시간 이내 입력하신 이메일로 PDF 발송<br>
         · <b>개인정보</b>: 리포트 제작에만 사용하며 전달 후 7일 이내 파기<br>
         · <b>환불</b>: 제작 시작 전 100% 환불 (제작 시작 후에는 디지털 상품 특성상 환불 불가)
       </div>
@@ -1738,11 +1926,11 @@
         </div>
         <div class="step">
           <div class="step-num">02</div>
-          <div class="step-text">생년월일·시간·양음력 전달</div>
+          <div class="step-text">토스·계좌이체로 입금 (입금 확인 메일)</div>
         </div>
         <div class="step">
           <div class="step-num">03</div>
-          <div class="step-text">맞춤 리포트 24시간 내 발송</div>
+          <div class="step-text">맞춤 리포트 24시간 내 이메일 발송</div>
         </div>
       </div>
     </section>
@@ -2030,49 +2218,213 @@
     });
   }
 
-  // Order text builder + consent check
+  // ── v7: 신청서 자동 접수 (Web3Forms → Gmail) ──
+  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3FORMS_ACCESS_KEY = "7a288f09-8f06-4eec-bedf-55f3f7c56748";
+  const TOSS_BANK_ACCOUNT = "100049542486";
+  const TOSS_BANK_ACCOUNT_PRETTY = "1000-4954-2486";
   const makeOrderBtn = document.getElementById("makeOrderBtn");
   const copyPreview = document.getElementById("copyPreview");
   const copyStatus = document.getElementById("copyStatus");
   const refundConsent = document.getElementById("refundConsent");
+  const formError = document.getElementById("formError");
+  const orderSuccess = document.getElementById("orderSuccess");
+  const successSummary = document.getElementById("successSummary");
+  const copyFallbackBtn = document.getElementById("copyFallbackBtn");
+  const copyAcctBtn = document.getElementById("copyAcctBtn");
+  const copyAcctMsg = document.getElementById("copyAcctMsg");
+  const copyAcctQuickBtn = document.getElementById("copyAcctQuickBtn");
+  const copyAcctMsgQuick = document.getElementById("copyAcctMsgQuick");
+  const MAKE_ORDER_LABEL = makeOrderBtn.textContent;
+  let submitting = false;
 
-  makeOrderBtn.addEventListener("click", () => {
-    if (refundConsent && !refundConsent.checked) {
-      copyStatus.textContent = "먼저 아래 [필수] 안내 및 환불 규정 동의에 체크해 주세요.";
-      refundConsent.focus();
-      return;
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.left = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
     }
-    const name = document.getElementById("custName").value.trim() || "(미입력)";
-    const birth = document.getElementById("custBirth").value.trim() || "(미입력)";
+    return Promise.resolve(legacyCopy(text));
+  }
+  function handleCopyAccount(msgEl) {
+    copyText(TOSS_BANK_ACCOUNT).then((ok) => {
+      if (!msgEl) return;
+      msgEl.textContent = ok
+        ? "✅ 토스뱅크 계좌번호(" + TOSS_BANK_ACCOUNT_PRETTY + ")가 복사됐어요! 은행 앱에 붙여넣어 송금해 주세요."
+        : "계좌번호: 토스뱅크 " + TOSS_BANK_ACCOUNT_PRETTY + " (길게 눌러 직접 복사해 주세요)";
+      msgEl.classList.add("show");
+    });
+  }
+  if (copyAcctBtn) copyAcctBtn.addEventListener("click", () => handleCopyAccount(copyAcctMsg));
+  if (copyAcctQuickBtn) copyAcctQuickBtn.addEventListener("click", () => handleCopyAccount(copyAcctMsgQuick));
+
+  function showFormError(msg, focusEl) {
+    if (formError) {
+      formError.textContent = msg;
+      formError.classList.add("show");
+      if (formError.scrollIntoView) formError.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    if (focusEl && focusEl.focus) focusEl.focus();
+  }
+  function clearFormError() {
+    if (formError) { formError.textContent = ""; formError.classList.remove("show"); }
+  }
+  function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v); }
+  function isValidBirth(v) {
+    const digits = String(v || "").replace(/[^0-9]/g, "");
+    if (digits.length !== 8) return false;
+    const y = Number(digits.slice(0, 4)), m = Number(digits.slice(4, 6)), d = Number(digits.slice(6, 8));
+    if (y < 1900 || y > 2026 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    const dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  }
+  function nowKst() {
+    try {
+      const parts = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+      return parts;
+    } catch (e) {
+      return new Date().toLocaleString();
+    }
+  }
+
+  function readOrder() {
+    const name = document.getElementById("custName").value.trim();
+    const birth = document.getElementById("custBirth").value.trim();
     const time = document.getElementById("custTime").value;
-    const detail = document.getElementById("custDetail").value.trim() || "(미입력)";
-    const email = document.getElementById("custEmail").value.trim() || "카톡 채팅으로 수령";
-    const prod = selectedLabel.textContent;
-    const price = selectedPrice.textContent;
-
-    const lines = [
-      "[정담사주 리포트 신청서]",
-      "· 상품: " + prod + " (" + price + ")",
-      "· 본인: " + name + " / " + getGender() + " / " + birth + " (" + getCal() + ")",
-      "· 태어난 시간: " + time
-    ];
-
+    const detail = document.getElementById("custDetail").value.trim();
+    const email = document.getElementById("custEmail").value.trim();
+    const depositor = document.getElementById("depositorName").value.trim();
     const p2Name = document.getElementById("p2Name").value.trim();
     const p2Birth = document.getElementById("p2Birth").value.trim();
+    let p2 = "";
     if (p2Name || p2Birth) {
       const p2Rel = document.getElementById("p2Relation").value;
       const p2Time = document.getElementById("p2Time").value.trim() || "모름";
-      lines.push("· 추가 인원(" + p2Rel + "): " + (p2Name || "(미입력)") + " / " + (p2Birth || "(미입력)") + " / " + p2Time);
+      p2 = p2Rel + " / " + (p2Name || "(미입력)") + " / " + (p2Birth || "(미입력)") + " / " + p2Time;
+    }
+    return {
+      productName: selectedLabel.textContent.trim(),
+      price: selectedPrice.textContent.trim(),
+      name: name, gender: getGender(), birth: birth, cal: getCal(), time: time,
+      p2: p2, detail: detail, email: email, depositor: depositor
+    };
+  }
+  function summaryLines(o) {
+    const lines = [
+      "· 상품: " + o.productName + " (" + o.price + ")",
+      "· 이름: " + o.name + " / " + o.gender,
+      "· 생년월일: " + o.birth + " (" + o.cal + ")",
+      "· 태어난 시간: " + o.time
+    ];
+    if (o.p2) lines.push("· 추가 인원: " + o.p2);
+    if (o.depositor) lines.push("· 입금자명: " + o.depositor);
+    lines.push("· 받을 이메일: " + o.email);
+    return lines.join("\n");
+  }
+
+  makeOrderBtn.addEventListener("click", async () => {
+    if (submitting) return;
+    clearFormError();
+    const o = readOrder();
+    const elName = document.getElementById("custName");
+    const elBirth = document.getElementById("custBirth");
+    const elDetail = document.getElementById("custDetail");
+    const elEmail = document.getElementById("custEmail");
+
+    if (!o.name) { showFormError("이름(또는 호칭)을 입력해 주세요.", elName); return; }
+    if (!o.birth) { showFormError("생년월일을 숫자 8자리 또는 YYYY-MM-DD로 입력해 주세요.", elBirth); return; }
+    if (!isValidBirth(o.birth)) { showFormError("생년월일을 확인해 주세요. 예: 1982-05-14 (양력)", elBirth); return; }
+    if (!o.detail) { showFormError("궁금한 상세 내용을 적어 주세요.", elDetail); return; }
+    if (!o.email) { showFormError("리포트를 받을 이메일을 입력해 주세요.", elEmail); return; }
+    if (!isValidEmail(o.email)) { showFormError("이메일 주소 형식을 확인해 주세요. 예: example@naver.com", elEmail); return; }
+    if (refundConsent && !refundConsent.checked) { showFormError("먼저 [필수] 안내 및 환불 규정 동의에 체크해 주세요.", refundConsent); return; }
+
+    const submittedAt = nowKst();
+    const payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: "[정담사주] 신규 신청 — " + o.productName + " / " + o.name,
+      from_name: "정담사주 신청서",
+      replyto: o.email,
+      "상품": o.productName,
+      "금액": o.price,
+      "이름": o.name,
+      "성별": o.gender,
+      "생년월일": o.birth,
+      "양음력": o.cal,
+      "태어난시간": o.time,
+      "상대방_자녀정보": o.p2 || "없음",
+      "상세고민": o.detail,
+      "받을이메일": o.email,
+      "입금자명": o.depositor || o.name,
+      "신청시각": submittedAt
+    };
+
+    submitting = true;
+    makeOrderBtn.disabled = true;
+    makeOrderBtn.setAttribute("aria-busy", "true");
+    makeOrderBtn.textContent = "접수 중...";
+
+    let ok = false;
+    let failMsg = "";
+    try {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      let data = null;
+      try { data = await res.json(); } catch (e) {}
+      ok = res.ok && !!data && (data.success === true || data.success === "true");
+      if (!ok) failMsg = (data && data.message) ? String(data.message) : ("HTTP " + res.status);
+    } catch (e) {
+      failMsg = (e && e.message) ? e.message : "network error";
     }
 
-    lines.push("· 수령처: " + email);
-    lines.push("· 환불 규정 동의: 완료");
-    lines.push("· 궁금한 내용:\n" + detail);
+    submitting = false;
+    makeOrderBtn.disabled = false;
+    makeOrderBtn.removeAttribute("aria-busy");
+    makeOrderBtn.textContent = MAKE_ORDER_LABEL;
 
-    copyPreview.textContent = lines.join("\n");
-    copyPreview.classList.add("show");
-    copyStatus.innerHTML = "위 신청서를 길게 눌러 복사한 뒤 <a href='https://pf.kakao.com/_exkkkX/chat' target='_blank' rel='noopener' style='color:#d4b886;text-decoration:underline;'>정담사주 카카오톡 채널 채팅</a>에 그대로 붙여넣어 보내 주세요.";
-    copyPreview.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const summary = summaryLines(o);
+    if (ok) {
+      successSummary.textContent = summary + "\n· 신청시각: " + submittedAt;
+      orderSuccess.classList.add("show");
+      copyPreview.classList.remove("show");
+      copyStatus.textContent = "";
+      copyFallbackBtn.style.display = "none";
+      tossPayBtn.classList.add("emphasis");
+      orderSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      orderSuccess.classList.remove("show");
+      tossPayBtn.classList.remove("emphasis");
+      copyPreview.textContent = "[정담사주 리포트 신청서]\n" + summary + "\n· 환불 규정 동의: 완료\n· 궁금한 내용:\n" + o.detail;
+      copyPreview.classList.add("show");
+      copyStatus.textContent = "앗, 자동 접수가 잠시 안 됐어요. [신청서 제출하기]를 한 번 더 눌러 주시고, 계속 안 되면 아래 신청서를 복사해 두세요.";
+      copyFallbackBtn.style.display = "inline-flex";
+      copyPreview.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+
+  if (copyFallbackBtn) copyFallbackBtn.addEventListener("click", () => {
+    copyText(copyPreview.textContent || "").then((ok) => {
+      if (copyStatus) copyStatus.textContent = ok ? "✅ 신청서 텍스트가 복사됐어요." : "복사가 안 되면 신청서 영역을 길게 눌러 직접 복사해 주세요.";
+    });
   });
 })();
 </script>

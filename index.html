@@ -335,6 +335,18 @@
     font-weight: 700;
     color: var(--gold);
   }
+  .price-off {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(212, 123, 134, 0.18);
+    border: 1px solid rgba(212, 123, 134, 0.5);
+    color: #f3b7bf;
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
   .product-desc {
     margin: 7px 0 0;
     font-size: 13px;
@@ -553,6 +565,63 @@
     line-height: 1.55;
   }
   .trust-notes b { color: var(--ivory); }
+
+  /* ── v5: 솔직 후기 (카톡 채널을 거치지 않고 이메일 답장으로 접수 · 가짜 후기 없음) ── */
+  .review-empty {
+    margin-top: 14px;
+    padding: 18px 16px 16px;
+    border-radius: 14px;
+    background: rgba(216, 180, 108, 0.06);
+    border: 1px dashed rgba(216, 180, 108, 0.36);
+    text-align: center;
+  }
+  .review-quote {
+    font-family: "Hahmlet", "Gowun Batang", "Noto Serif KR", serif;
+    font-size: 34px;
+    line-height: 1;
+    color: rgba(216, 180, 108, 0.55);
+    margin-bottom: 4px;
+  }
+  .review-lead {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.68;
+    color: var(--ivory);
+    word-break: keep-all;
+  }
+  .review-lead b { color: var(--gold); }
+  .review-lead .review-off {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #161822;
+    font-weight: 800;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .review-sub {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .btn-review {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 14px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ivory);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
 
   /* Preview sample box */
   .sample-card {
@@ -1481,53 +1550,53 @@
       <p class="panel-desc">원하시는 풀이를 눌러 선택하세요. PDF·웹 리포트로 전달돼요.</p>
 
       <div class="product-list" id="productList">
-        <div class="product selected" data-id="newyear" data-name="재물 · 이직 · 사업 총운 (2027 정미년)" data-price="14900">
+        <div class="product selected" data-id="newyear" data-name="재물 · 이직 · 사업 총운 (2027 정미년)" data-price="9900">
           <div class="product-top">
             <div>
               <p class="product-name">재물 · 이직 · 사업 총운 <span class="badge">오픈특가</span></p>
             </div>
             <div class="price-wrap">
-              <span class="price-old">29,000원</span>
-              <span class="price-now">14,900원</span>
+              <span class="price-old">24,000원</span>
+              <span class="price-now">9,900원</span><span class="price-off">59%</span>
             </div>
           </div>
           <p class="product-desc">2027년 돈 들어오는 달·새는 돈·이직과 사업 타이밍, 건강·인간관계 월별 흐름과 꼭 피해야 할 달까지 정리합니다.</p>
         </div>
 
-        <div class="product" data-id="child" data-name="우리 아이 진로 · 취업 · 결혼운" data-price="14900">
+        <div class="product" data-id="child" data-name="우리 아이 진로 · 취업 · 결혼운" data-price="9900">
           <div class="product-top">
             <div>
               <p class="product-name">우리 아이 진로 · 취업 · 결혼운 <span class="badge">인기</span></p>
             </div>
             <div class="price-wrap">
-              <span class="price-old">29,000원</span>
-              <span class="price-now">14,900원</span>
+              <span class="price-old">24,000원</span>
+              <span class="price-now">9,900원</span><span class="price-off">59%</span>
             </div>
           </div>
           <p class="product-desc">타고난 적성·잘 맞는 직업군·시험·취업·결혼 시기와 부모가 도울 방향을 짚어 드립니다.</p>
         </div>
 
-        <div class="product" data-id="love" data-name="연애 · 재회 · 결혼 타이밍 풀이" data-price="9900">
+        <div class="product" data-id="love" data-name="연애 · 재회 · 결혼 타이밍 풀이" data-price="5900">
           <div class="product-top">
             <div>
               <p class="product-name">연애 · 재회 · 결혼 타이밍 풀이 <span class="badge">HOT</span></p>
             </div>
             <div class="price-wrap">
-              <span class="price-old">19,000원</span>
-              <span class="price-now">9,900원</span>
+              <span class="price-old">15,000원</span>
+              <span class="price-now">5,900원</span><span class="price-off">61%</span>
             </div>
           </div>
           <p class="product-desc">연락·재회 타이밍, 다가오는 인연의 성향, 결혼 시기와 관계 패턴을 짚어 드립니다.</p>
         </div>
 
-        <div class="product" data-id="family" data-name="배우자 · 가족 궁합 + 재물·건강 심층" data-price="29000">
+        <div class="product" data-id="family" data-name="배우자 · 가족 궁합 + 재물·건강 심층" data-price="16900">
           <div class="product-top">
             <div>
               <p class="product-name">배우자 · 가족 궁합 + 심층 풀이</p>
             </div>
             <div class="price-wrap">
-              <span class="price-old">45,000원</span>
-              <span class="price-now">29,000원</span>
+              <span class="price-old">35,000원</span>
+              <span class="price-now">16,900원</span><span class="price-off">52%</span>
             </div>
           </div>
           <p class="product-desc">부부·가족 사이 갈등의 원인과 돈 모으는 흐름, 건강·노후 관리 시기를 함께 분석합니다.</p>
@@ -1536,10 +1605,10 @@
 
       <div class="order-summary">
         <span id="selectedLabel">재물 · 이직 · 사업 총운 (2027 정미년)</span>
-        <strong id="selectedPrice" style="color:var(--gold)">14,900원</strong>
+        <strong id="selectedPrice" style="color:var(--gold)">9,900원</strong>
       </div>
 
-      <a class="btn-toss btn-toss-sm" id="tossQuickBtn" href="supertoss://send?amount=14900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 14,900원 송금 →</a>
+      <a class="btn-toss btn-toss-sm" id="tossQuickBtn" href="supertoss://send?amount=9900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 9,900원 송금 →</a>
 
       <a class="cta-note" href="https://pf.kakao.com/_exkkkX/chat" target="_blank" rel="noopener">
         정담사주 카카오톡 1:1 상담 · 신청 바로가기 →
@@ -1650,7 +1719,7 @@
         <div class="copy-preview" id="copyPreview"></div>
         <div class="copy-status" id="copyStatus"></div>
 
-        <a class="btn-toss" id="tossPayBtn" href="supertoss://send?amount=14900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 14,900원 바로 송금하기</a>
+        <a class="btn-toss" id="tossPayBtn" href="supertoss://send?amount=9900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 9,900원 바로 송금하기</a>
         <p class="toss-note">모바일에서 누르면 토스 앱 송금 화면이 금액이 채워진 채로 바로 열려요. (PC에서는 카톡 1:1 채널로 문의해 주세요)</p>
       </div>
 
@@ -1681,6 +1750,19 @@
       </div>
     </section>
 
+
+    <div class="divider">솔직 후기</div>
+
+    <section class="panel review-panel" id="reviewSection" aria-label="솔직 후기">
+      <h2 class="panel-title">오픈 기념 솔직 후기</h2>
+      <div class="review-empty">
+        <div class="review-quote" aria-hidden="true">“</div>
+        <p class="review-lead">정담사주는 가짜 후기를 적지 않습니다. 리포트가 도착한 이메일에 한 줄 솔직 후기를 답장으로 남겨 주시면, 다음 풀이 <span class="review-off">1,000원 할인</span>과 함께 이곳에 차곡차곡 기록됩니다.</p>
+        <p class="review-sub">아직 첫 후기가 쌓이는 중이에요. 솔직한 한마디가 다음 분께 가장 큰 도움이 됩니다.</p>
+        <!-- 추후 구글폼·네이버폼 URL을 받으면 아래 버튼의 href만 채우고 hidden 속성만 지우면 바로 연결됩니다 -->
+        <a class="btn-review" id="reviewFormBtn" href="#" target="_blank" rel="noopener" hidden>후기 남기기 →</a>
+      </div>
+    </section>
 
     <p class="foot">※ 사주 풀이는 전통 명리학에 기반한 자기이해·참고 콘텐츠입니다.<br>© 정담사주</p>
   </div>

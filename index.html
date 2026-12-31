@@ -2415,7 +2415,7 @@
       tossPayBtn.classList.remove("emphasis");
       copyPreview.textContent = "[정담사주 리포트 신청서]\n" + summary + "\n· 환불 규정 동의: 완료\n· 궁금한 내용:\n" + o.detail;
       copyPreview.classList.add("show");
-      copyStatus.textContent = "앗, 자동 접수가 잠시 안 됐어요. [신청서 제출하기]를 한 번 더 눌러 주시고, 계속 안 되면 아래 신청서를 복사해 두세요.";
+      copyStatus.textContent = "앗, 자동 접수가 잠시 안 됐어요. [신청서 제출하기]를 한 번 더 눌러 주시고, 계속 안 되면 아래 신청서를 복사해 두세요. [디버그: " + failMsg + "]";
       copyFallbackBtn.style.display = "inline-flex";
       copyPreview.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }

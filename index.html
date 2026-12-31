@@ -1763,37 +1763,6 @@
         </div>
 
         <div class="field">
-          <button type="button" class="second-toggle" id="secondToggle">+ 상대방 · 자녀 생년월일시 추가하기 (궁합 · 재회 · 자녀운)</button>
-          <div class="second-panel" id="secondPanel">
-            <div class="form-row">
-              <div class="field" style="margin-bottom:0">
-                <label for="p2Relation">관계</label>
-                <select id="p2Relation">
-                  <option value="상대방 (연인/재회)">상대방 (연인/재회)</option>
-                  <option value="배우자">배우자</option>
-                  <option value="자녀">자녀</option>
-                  <option value="기타 가족/지인">기타 가족/지인</option>
-                </select>
-              </div>
-              <div class="field" style="margin-bottom:0">
-                <label for="p2Name">이름 (호칭)</label>
-                <input id="p2Name" type="text" placeholder="예: 박민수">
-              </div>
-            </div>
-            <div class="form-row" style="margin-top:10px;margin-bottom:0">
-              <div class="field" style="margin-bottom:0">
-                <label for="p2Birth">생년월일 · 양/음력</label>
-                <input id="p2Birth" type="text" placeholder="예: 1980-08-21 (양력)">
-              </div>
-              <div class="field" style="margin-bottom:0">
-                <label for="p2Time">태어난 시간</label>
-                <input id="p2Time" type="text" placeholder="예: 오전 10시 / 모름">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="field">
           <label for="custDetail">궁금한 상세 내용<span class="req">*</span></label>
           <textarea id="custDetail" placeholder="예: 2027년 상반기에 직장을 옮겨도 될지, 금전 흐름이 언제쯤 풀릴지 궁금합니다."></textarea>
         </div>
@@ -1868,6 +1837,37 @@
           <div class="order-summary">
             <span id="selectedLabel">재물 · 이직 · 사업 총운 (2027 정미년)</span>
             <strong id="selectedPrice" style="color:var(--gold)">9,900원</strong>
+          </div>
+        </div>
+
+        <div class="field" id="secondPersonWrap" style="display:none">
+          <button type="button" class="second-toggle" id="secondToggle">+ 상대방 생년월일시 추가하기 (선택)</button>
+          <div class="second-panel" id="secondPanel">
+            <div class="form-row">
+              <div class="field" style="margin-bottom:0">
+                <label for="p2Relation">관계</label>
+                <select id="p2Relation">
+                  <option value="상대방 (연인/재회)">상대방 (연인/재회)</option>
+                  <option value="배우자">배우자</option>
+                  <option value="자녀">자녀</option>
+                  <option value="기타 가족/지인">기타 가족/지인</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="p2Name">이름 (호칭)</label>
+                <input id="p2Name" type="text" placeholder="예: 박민수">
+              </div>
+            </div>
+            <div class="form-row" style="margin-top:10px;margin-bottom:0">
+              <div class="field" style="margin-bottom:0">
+                <label for="p2Birth">생년월일 · 양/음력</label>
+                <input id="p2Birth" type="text" placeholder="예: 1980-08-21 (양력)">
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="p2Time">태어난 시간</label>
+                <input id="p2Time" type="text" placeholder="예: 오전 10시 / 모름">
+              </div>
+            </div>
           </div>
         </div>
 
@@ -2148,12 +2148,40 @@
     }
   }
 
+  function updateSecondPersonVisibility(prodId) {
+    const wrap = document.getElementById("secondPersonWrap");
+    const toggle = document.getElementById("secondToggle");
+    const panel = document.getElementById("secondPanel");
+    const rel = document.getElementById("p2Relation");
+    if (!wrap || !toggle || !panel) return;
+    if (prodId === "family") {
+      wrap.style.display = "block";
+      panel.classList.add("show");
+      toggle.textContent = "− 배우자 · 가족 생년월일시 접기";
+      if (rel) rel.value = "배우자";
+    } else if (prodId === "child") {
+      wrap.style.display = "block";
+      panel.classList.add("show");
+      toggle.textContent = "− 자녀 생년월일시 접기";
+      if (rel) rel.value = "자녀";
+    } else if (prodId === "love") {
+      wrap.style.display = "block";
+      panel.classList.remove("show");
+      toggle.textContent = "+ 상대방 생년월일시 추가하기 (연인 · 재회 상대 · 선택)";
+      if (rel) rel.value = "상대방 (연인/재회)";
+    } else {
+      wrap.style.display = "none";
+      panel.classList.remove("show");
+    }
+  }
+
   function selectProduct(el) {
     products.forEach(p => p.classList.remove("selected"));
     el.classList.add("selected");
     selectedLabel.textContent = el.dataset.name;
     selectedPrice.textContent = Number(el.dataset.price).toLocaleString("ko-KR") + "원";
     updateTossButtons(el.dataset.price);
+    updateSecondPersonVisibility(el.dataset.id);
     try { localStorage.setItem("selected_product", el.dataset.id); } catch (e) {}
   }
 
@@ -2206,11 +2234,19 @@
   if (secondToggle && secondPanel) {
     secondToggle.addEventListener("click", () => {
       const open = secondPanel.classList.toggle("show");
-      secondToggle.textContent = open
-        ? "− 상대방 · 자녀 생년월일시 접기"
-        : "+ 상대방 · 자녀 생년월일시 추가하기 (궁합 · 재회 · 자녀운)";
+      const curProd = document.querySelector(".product.selected");
+      const pid = curProd ? curProd.dataset.id : "love";
+      if (pid === "family") {
+        secondToggle.textContent = open ? "− 배우자 · 가족 생년월일시 접기" : "+ 배우자 · 가족 생년월일시 입력하기";
+      } else if (pid === "child") {
+        secondToggle.textContent = open ? "− 자녀 생년월일시 접기" : "+ 자녀 생년월일시 입력하기";
+      } else {
+        secondToggle.textContent = open ? "− 상대방 생년월일시 접기" : "+ 상대방 생년월일시 추가하기 (연인 · 재회 상대 · 선택)";
+      }
     });
   }
+  const initProd = document.querySelector(".product.selected");
+  updateSecondPersonVisibility(initProd ? initProd.dataset.id : "newyear");
 
   // ── v7: 신청서 자동 접수 (Formspree → Gmail) ──
   const FORM_ENDPOINT = "https://formspree.io/f/myejvjqq";

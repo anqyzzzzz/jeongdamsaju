@@ -1530,6 +1530,108 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .brand { background-position: 38% 0; }
   }
+
+  /* ── v11: 신청·입금 확인 팝업 모달 ── */
+  .jd-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 10, 22, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .jd-modal-backdrop.show { display: flex; }
+  .jd-modal {
+    width: 100%;
+    max-width: 390px;
+    background: linear-gradient(180deg, #16213A 0%, #0F172A 100%);
+    border: 1px solid rgba(229, 194, 122, 0.55);
+    border-radius: 20px;
+    padding: 26px 22px 22px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(229, 194, 122, 0.16);
+    animation: jdModalPop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  }
+  @keyframes jdModalPop {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .jd-modal-icon { font-size: 38px; line-height: 1; margin-bottom: 10px; }
+  .jd-modal-title {
+    margin: 0 0 8px;
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    word-break: keep-all;
+  }
+  .jd-modal-desc {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #E2E8F0;
+    word-break: keep-all;
+  }
+  .jd-modal-meta {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(229, 194, 122, 0.24);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #F8F3E6;
+    margin-bottom: 16px;
+    text-align: left;
+    white-space: pre-line;
+    word-break: break-all;
+  }
+  .jd-modal-btn-gold {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0F172A;
+    background: linear-gradient(135deg, #F5DA9A 0%, #D4A955 100%);
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .jd-modal-btn-toss {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+    background: #3182F6;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  .jd-modal-btn-ghost {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: #CBD5E1;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .jd-modal-copy-msg {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #FDE68A;
+    line-height: 1.5;
+    white-space: pre-line;
+  }
 </style>
 </head>
 <body>
@@ -1946,6 +2048,30 @@
     </section>
 
     <p class="foot">※ 사주 풀이는 전통 명리학에 기반한 자기이해·참고 콘텐츠입니다.<br>© 정담사주</p>
+  </div>
+
+  <!-- v11: 신청 완료 / 입금 확인 요청 팝업 모달 -->
+  <div class="jd-modal-backdrop" id="jdModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="jdModalTitle">
+    <div class="jd-modal" id="jdModalStep1">
+      <div class="jd-modal-icon">✅</div>
+      <h3 class="jd-modal-title" id="jdModalTitle">신청서가 접수됐어요!</h3>
+      <p class="jd-modal-desc">아래 버튼으로 입금을 마치신 뒤<br><b>[네, 입금했어요!]</b> 버튼을 꼭 눌러 주세요.</p>
+      <div class="jd-modal-meta" id="jdModalMeta"></div>
+      <a class="jd-modal-btn-toss" id="jdModalTossBtn" href="supertoss://send?amount=9900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 송금하기</a>
+      <button type="button" class="jd-modal-btn-ghost" id="jdModalCopyBtn">📋 토스뱅크 계좌번호 복사 (1000-4954-2486)</button>
+      <p class="jd-modal-copy-msg" id="jdModalCopyMsg"></p>
+      <button type="button" class="jd-modal-btn-gold" id="jdModalPaidBtn">✅ 네, 입금했어요!</button>
+      <button type="button" class="jd-modal-btn-ghost" id="jdModalClose1" style="border:none;color:#94A3B8;padding:8px">닫기</button>
+    </div>
+
+    <div class="jd-modal" id="jdModalStep2" style="display:none">
+      <div class="jd-modal-icon">🎉</div>
+      <h3 class="jd-modal-title">접수 · 입금 확인 요청 완료!</h3>
+      <p class="jd-modal-desc">감사합니다 😊<br>입금이 확인되면 입력하신 이메일로<br><b>'입금 확인 · 제작 시작' 안내 메일</b>을 보내 드릴게요!</p>
+      <div class="jd-modal-meta" id="jdModalMetaDone"></div>
+      <p class="jd-modal-desc" style="font-size:12.5px;color:#FDE68A;margin-bottom:14px">📬 메일이 안 보이면 <b>스팸함</b>도 한 번 꼭 확인해 주세요!<br>(입금 확인 후 24시간 내 PDF 리포트 발송)</p>
+      <button type="button" class="jd-modal-btn-gold" id="jdModalClose2">확인</button>
+    </div>
   </div>
 
 <script>
@@ -2384,6 +2510,23 @@
     if (!o.detail) { showFormError("궁금한 상세 내용을 적어 주세요.", elDetail); return; }
     if (!o.email) { showFormError("리포트를 받을 이메일을 입력해 주세요.", elEmail); return; }
     if (!isValidEmail(o.email)) { showFormError("이메일 주소 형식을 확인해 주세요. 예: example@naver.com", elEmail); return; }
+    const emailTypo = (function(e) {
+      const m = String(e || "").toLowerCase().trim().match(/^([^@]+)@(.+)$/);
+      if (!m) return "";
+      const user = m[1], dom = m[2];
+      const map = {
+        "naver.con": "naver.com", "naver.cm": "naver.com", "naver.co": "naver.com", "naevr.com": "naver.com", "navr.com": "naver.com", "nvaer.com": "naver.com",
+        "gmail.con": "gmail.com", "gmail.cm": "gmail.com", "gamil.com": "gmail.com", "gmial.com": "gmail.com", "gmai.com": "gmail.com",
+        "daum.ne": "daum.net", "hanmail.ne": "hanmail.net", "nate.con": "nate.com", "kakao.con": "kakao.com"
+      };
+      if (map[dom]) return user + "@" + map[dom];
+      if (/\.con$/.test(dom)) return user + "@" + dom.replace(/\.con$/, ".com");
+      return "";
+    })(o.email);
+    if (emailTypo) {
+      showFormError("앗, 이메일 오타 같아요! 혹시 '" + emailTypo + "' 인가요? 수정 후 다시 눌러 주세요.", elEmail);
+      return;
+    }
     if (refundConsent && !refundConsent.checked) { showFormError("먼저 [필수] 안내 및 환불 규정 동의에 체크해 주세요.", refundConsent); return; }
 
     const submittedAt = nowKst();
@@ -2449,13 +2592,54 @@
       copyStatus.textContent = "";
       copyFallbackBtn.style.display = "none";
       tossPayBtn.classList.add("emphasis");
-      orderSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(() => {
-        const href = tossPayBtn && tossPayBtn.getAttribute("href");
-        if (href && /^supertoss:/.test(href)) {
-          try { window.location.href = href; } catch (e) {}
-        }
-      }, 900);
+
+      const modalBg = document.getElementById("jdModalBackdrop");
+      const modalS1 = document.getElementById("jdModalStep1");
+      const modalS2 = document.getElementById("jdModalStep2");
+      const modalMeta = document.getElementById("jdModalMeta");
+      const modalMetaDone = document.getElementById("jdModalMetaDone");
+      const modalToss = document.getElementById("jdModalTossBtn");
+      const modalCopy = document.getElementById("jdModalCopyBtn");
+      const modalCopyMsg = document.getElementById("jdModalCopyMsg");
+      const modalPaid = document.getElementById("jdModalPaidBtn");
+      const modalClose1 = document.getElementById("jdModalClose1");
+      const modalClose2 = document.getElementById("jdModalClose2");
+      const wonTxt = Number(String(o.price || "").replace(/[^0-9]/g, "")).toLocaleString("ko-KR") + "원";
+      const metaText = "· 리포트: " + o.product + " (" + wonTxt + ")\n· 받을 이메일: " + o.email + "\n· 입금자명: " + (o.depositor || o.name);
+      if (modalMeta) modalMeta.textContent = metaText;
+      if (modalMetaDone) modalMetaDone.textContent = metaText;
+      if (modalToss) {
+        modalToss.setAttribute("href", tossPayBtn.getAttribute("href"));
+        modalToss.textContent = "💸 토스 앱으로 " + wonTxt + " 송금하기";
+      }
+      if (modalS1) modalS1.style.display = "block";
+      if (modalS2) modalS2.style.display = "none";
+      if (modalBg) modalBg.classList.add("show");
+      if (modalCopy && !modalCopy.dataset.bound) {
+        modalCopy.dataset.bound = "1";
+        modalCopy.addEventListener("click", () => handleCopyAccount(modalCopyMsg));
+      }
+      if (modalPaid && !modalPaid.dataset.bound) {
+        modalPaid.dataset.bound = "1";
+        modalPaid.addEventListener("click", () => {
+          if (modalS1) modalS1.style.display = "none";
+          if (modalS2) modalS2.style.display = "block";
+        });
+      }
+      if (modalClose1 && !modalClose1.dataset.bound) {
+        modalClose1.dataset.bound = "1";
+        modalClose1.addEventListener("click", () => {
+          if (modalBg) modalBg.classList.remove("show");
+          orderSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+      if (modalClose2 && !modalClose2.dataset.bound) {
+        modalClose2.dataset.bound = "1";
+        modalClose2.addEventListener("click", () => {
+          if (modalBg) modalBg.classList.remove("show");
+          orderSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
     } else {
       orderSuccess.classList.remove("show");
       tossPayBtn.classList.remove("emphasis");

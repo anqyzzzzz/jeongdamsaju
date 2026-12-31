@@ -1876,29 +1876,31 @@
           <span><b>[필수] 안내 및 환불 규정 동의</b> — 1:1 맞춤 디지털 리포트 특성상 <b>제작 시작 후 단순 변심·해석 차이에 의한 환불이 불가</b>하며, 입력 정보는 전달 후 7일 이내 파기됨을 확인했습니다.</span>
         </label>
 
-        <button type="button" class="btn-primary" id="makeOrderBtn">📩 신청서 제출하기</button>
+        <button type="button" class="btn-primary" id="makeOrderBtn">📩 신청서 제출하고 토스로 송금하기 →</button>
         <div class="form-error" id="formError" role="alert"></div>
 
         <div class="success-card" id="orderSuccess" role="status" aria-live="polite">
           <p class="success-title">✅ 신청서가 정상 접수됐어요!</p>
-          <p class="success-desc">아래 토스 송금 버튼으로 입금해 주시면, 입금 확인 후 24시간 안에 입력하신 이메일로 PDF 리포트가 발송됩니다.</p>
+          <p class="success-desc">잠시 후 토스 앱 송금 화면으로 자동 연결돼요. 입금 확인 후 24시간 안에 입력하신 이메일로 PDF 리포트가 발송됩니다.</p>
           <div class="success-summary" id="successSummary"></div>
-          <p class="success-arrow">👇 입금은 아래 버튼으로</p>
+          <p class="success-arrow">👇 토스 앱이 자동으로 안 열리면 아래 버튼으로 입금해 주세요</p>
         </div>
 
         <div class="copy-preview" id="copyPreview"></div>
         <div class="copy-status" id="copyStatus"></div>
         <button type="button" class="btn-fallback-copy" id="copyFallbackBtn" style="display:none">📋 신청서 텍스트 복사</button>
 
-        <a class="btn-toss" id="tossPayBtn" href="supertoss://send?amount=9900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 9,900원 바로 송금하기</a>
-        <p class="toss-note">모바일에서 누르면 토스 앱 송금 화면이 금액이 채워진 채로 바로 열려요.</p>
+        <div id="paymentStepWrap" style="display:none;margin-top:14px;">
+          <a class="btn-toss" id="tossPayBtn" href="supertoss://send?amount=9900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 9,900원 바로 송금하기</a>
+          <p class="toss-note">모바일에서 누르면 토스 앱 송금 화면이 금액이 채워진 채로 바로 열려요.</p>
 
-        <div class="bank-card" id="bankTransferCard">
-          <p class="bank-card-label">토스 앱이 없으신가요? 계좌이체로 보내 주세요</p>
-          <p class="bank-card-no">토스뱅크 · <b>1000-4954-2486</b></p>
-          <button type="button" class="btn-copy-acct" id="copyAcctBtn">📋 계좌번호 복사</button>
-          <p class="copy-acct-msg" id="copyAcctMsg" role="status" aria-live="polite"></p>
-          <p class="bank-card-hint">입금 확인 후 입력하신 이메일로 '입금 확인 · 제작 시작' 안내 메일을 먼저 보내 드려요! (24시간 내 PDF 발송)</p>
+          <div class="bank-card" id="bankTransferCard">
+            <p class="bank-card-label">토스 앱이 없으신가요? 계좌이체로 보내 주세요</p>
+            <p class="bank-card-no">토스뱅크 · <b>1000-4954-2486</b></p>
+            <button type="button" class="btn-copy-acct" id="copyAcctBtn">📋 계좌번호 복사</button>
+            <p class="copy-acct-msg" id="copyAcctMsg" role="status" aria-live="polite"></p>
+            <p class="bank-card-hint">입금 확인 후 입력하신 이메일로 '입금 확인 · 제작 시작' 안내 메일을 먼저 보내 드려요! (24시간 내 PDF 발송)</p>
+          </div>
         </div>
       </div>
 
@@ -2441,11 +2443,19 @@
     if (ok) {
       successSummary.textContent = summary + "\n· 신청시각: " + submittedAt;
       orderSuccess.classList.add("show");
+      const payWrap = document.getElementById("paymentStepWrap");
+      if (payWrap) payWrap.style.display = "block";
       copyPreview.classList.remove("show");
       copyStatus.textContent = "";
       copyFallbackBtn.style.display = "none";
       tossPayBtn.classList.add("emphasis");
       orderSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => {
+        const href = tossPayBtn && tossPayBtn.getAttribute("href");
+        if (href && /^supertoss:/.test(href)) {
+          try { window.location.href = href; } catch (e) {}
+        }
+      }, 900);
     } else {
       orderSuccess.classList.remove("show");
       tossPayBtn.classList.remove("emphasis");

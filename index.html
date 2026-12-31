@@ -1589,17 +1589,44 @@
     white-space: pre-line;
     word-break: break-all;
   }
+  .jd-modal-paid-box {
+    margin-top: 14px;
+    padding: 12px 12px 10px;
+    border-radius: 14px;
+    background: rgba(245, 218, 154, 0.1);
+    border: 1.5px solid rgba(245, 218, 154, 0.55);
+  }
+  .jd-modal-paid-guide {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #FDE6A8;
+    font-weight: 700;
+  }
+  .jd-modal-paid-guide span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #E2E8F0;
+  }
+  @keyframes jdGoldPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 218, 154, 0.55), 0 6px 18px rgba(212, 169, 85, 0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(245, 218, 154, 0), 0 8px 22px rgba(212, 169, 85, 0.5); }
+  }
   .jd-modal-btn-gold {
     width: 100%;
-    border: none;
+    border: 2px solid #FFF2C6;
     border-radius: 12px;
-    padding: 13px 14px;
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #0F172A;
-    background: linear-gradient(135deg, #F5DA9A 0%, #D4A955 100%);
+    padding: 15px 14px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #0B1224;
+    background: linear-gradient(135deg, #FBE4A6 0%, #E0B25A 100%);
     cursor: pointer;
-    margin-top: 8px;
+    margin-top: 0;
+    animation: jdGoldPulse 1.8s ease-in-out infinite;
   }
   .jd-modal-btn-toss {
     display: block;
@@ -2086,7 +2113,10 @@
       <a class="jd-modal-btn-toss" id="jdModalTossBtn" href="supertoss://send?amount=9900&amp;bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&amp;accountNo=100049542486&amp;origin=qr">💸 토스 앱으로 송금하기</a>
       <button type="button" class="jd-modal-btn-ghost" id="jdModalCopyBtn">📋 토스뱅크 계좌번호 복사 (1000-4954-2486)</button>
       <p class="jd-modal-copy-msg" id="jdModalCopyMsg"></p>
-      <button type="button" class="jd-modal-btn-gold" id="jdModalPaidBtn">✅ 네, 입금했어요!</button>
+      <div class="jd-modal-paid-box">
+        <p class="jd-modal-paid-guide">👇 입금 후 아래 버튼을 꼭 눌러 주세요!<span>누르셔야 입금 확인 · 제작 안내가 접수됩니다</span></p>
+        <button type="button" class="jd-modal-btn-gold" id="jdModalPaidBtn">✅ 네, 입금했어요!</button>
+      </div>
       <button type="button" class="jd-modal-btn-ghost" id="jdModalClose1" style="border:none;color:#94A3B8;padding:8px">닫기</button>
     </div>
 

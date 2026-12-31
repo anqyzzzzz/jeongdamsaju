@@ -10,9 +10,15 @@
   (function(){
     try {
       var skip = false;
-      try { skip = sessionStorage.getItem("jd_intro_seen_v4") === "1"; } catch (e) {}
+      try { skip = sessionStorage.getItem("jd_intro_seen_v5") === "1"; } catch (e) {}
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) skip = true;
-      if (skip) document.documentElement.classList.add("intro-skip");
+      if (skip) {
+        document.documentElement.classList.add("intro-skip");
+      } else {
+        /* 오프닝이 도는 동안: 장식 모션 일시정지 + 별가루 캔버스 루프는 인트로 종료 후 시작 */
+        document.documentElement.classList.add("intro-running");
+        window.__jdIntroPending = true;
+      }
     } catch (e) {}
   })();
 </script>
@@ -1013,7 +1019,8 @@
     100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.35) rotate(var(--rot, 0deg)); }
   }
 
-  /* ── v4 달빛 오프닝 · 사주패 3D 뒤집기 · 타자 공개 ── */
+  /* ── v5 “차라란~” 달빛 오프닝 (약 2.25초) · 사주패 3D 뒤집기 · 타자 공개 ──
+     · 무거운 clip-path / blur(filter) 애니메이션 제거 — transform·opacity만으로 60fps */
   .intro-skip .intro-overlay { display: none !important; }
   .intro-overlay {
     position: fixed;
@@ -1028,34 +1035,62 @@
       radial-gradient(circle at 50% 118%, rgba(84, 104, 170, 0.28), transparent 60%),
       linear-gradient(180deg, #0b1120 0%, #0d1526 55%, #070b14 100%);
     cursor: pointer;
-    clip-path: inset(0 0 0 0);
     opacity: 1;
     transform: scale(1);
-    transition: opacity 0.62s ease, clip-path 0.72s cubic-bezier(0.65, 0, 0.35, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, clip-path, transform;
+    transform-origin: center center;
+    transition: opacity 0.7s cubic-bezier(0.33, 0, 0.2, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     -webkit-tap-highlight-color: transparent;
   }
   .intro-overlay.open {
     opacity: 0;
-    clip-path: inset(0 50% 0 50%);
-    transform: scale(1.06);
+    transform: scale(1.03);
     pointer-events: none;
+  }
+  .intro-overlay.is-skip {
+    transition-duration: 0.3s;
   }
   .intro-overlay.done { display: none !important; }
   .intro-inner {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    transition: opacity 0.34s ease, transform 0.5s ease;
-    animation: introIn 0.7s ease both;
+    gap: 10px;
   }
-  .intro-overlay.open .intro-inner { opacity: 0; transform: scale(1.12); }
+  .intro-halo {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 236, 178, 0.46) 0%, rgba(216, 180, 108, 0.22) 34%, rgba(216, 180, 108, 0.06) 56%, rgba(216, 180, 108, 0) 72%);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+    pointer-events: none;
+    z-index: 0;
+    animation: introHaloIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+    will-change: transform, opacity;
+  }
   .intro-moon {
+    position: relative;
+    z-index: 1;
     width: 96px;
     height: 96px;
-    filter: drop-shadow(0 0 16px rgba(216, 180, 108, 0.5));
-    animation: introMoonGlow 1.5s ease-in-out infinite;
+    opacity: 0;
+    transform: translateY(18px) scale(0.68);
+    animation: introMoonIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+    will-change: transform, opacity;
+  }
+  .intro-title-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .intro-title {
     font-family: "Hahmlet", "Gowun Batang", "Noto Serif KR", "Batang", serif;
@@ -1065,18 +1100,56 @@
     padding-left: 0.22em;
     color: #f6e7bf;
     background: linear-gradient(100deg, #f4eee4 0%, #f9e3a8 40%, #fff4d4 52%, #d8b46c 68%, #f4eee4 100%);
-    background-size: 250% 100%;
+    background-size: 100% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 14px rgba(244, 216, 155, 0.45));
-    animation: liquidGold 3.4s linear infinite;
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+    animation: introTitleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    will-change: transform, opacity;
+  }
+  .intro-rule {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    margin-top: 7px;
+    width: 190px;
+    height: 1.5px;
+    margin-left: -95px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(216, 180, 108, 0), rgba(216, 180, 108, 0.78) 50%, rgba(216, 180, 108, 0));
+    overflow: hidden;
+    opacity: 0;
+    transform: scaleX(0.25);
+    transform-origin: center center;
+    animation: introRuleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+    will-change: transform, opacity;
+  }
+  .intro-rule::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70px;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 244, 212, 0), rgba(255, 250, 230, 1) 50%, rgba(255, 244, 212, 0));
+    transform: translateX(-70px);
+    animation: introRuleShine 0.42s ease-out 1.15s both;
+    will-change: transform;
   }
   .intro-sub {
+    position: relative;
+    z-index: 1;
     font-size: 12.5px;
     letter-spacing: 0.16em;
     color: rgba(216, 180, 108, 0.82);
     font-weight: 600;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: introSubIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+    will-change: transform, opacity;
   }
   .intro-skip-hint {
     position: absolute;
@@ -1087,15 +1160,47 @@
     font-size: 11.5px;
     letter-spacing: 0.08em;
     color: rgba(184, 190, 206, 0.55);
+    opacity: 0;
+    animation: introHintIn 0.4s ease 1s both;
   }
-  @keyframes introIn {
-    from { opacity: 0; transform: scale(0.92); }
-    to { opacity: 1; transform: scale(1); }
+  @keyframes introHaloIn {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   }
-  @keyframes introMoonGlow {
-    0%, 100% { filter: drop-shadow(0 0 12px rgba(216, 180, 108, 0.4)); }
-    50% { filter: drop-shadow(0 0 26px rgba(255, 232, 170, 0.8)); }
+  @keyframes introMoonIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.68); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
+  @keyframes introTitleIn {
+    0% { opacity: 0; transform: translateY(10px) scale(0.94); letter-spacing: 0.44em; padding-left: 0.44em; }
+    55% { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.22em; padding-left: 0.22em; }
+  }
+  @keyframes introRuleIn {
+    from { opacity: 0; transform: scaleX(0.25); }
+    to { opacity: 0.95; transform: scaleX(1); }
+  }
+  @keyframes introRuleShine {
+    from { transform: translateX(-70px); }
+    to { transform: translateX(190px); }
+  }
+  @keyframes introSubIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes introHintIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  /* 오프닝 동안 뒤편의 무한 반복 장식 모션은 잠시 멈춤 (iPhone 발열·렉 방지) */
+  .intro-running .aurora-glow,
+  .intro-running .shooting-star,
+  .intro-running .starfield span,
+  .intro-running .moon-orbit,
+  .intro-running .moon-halo-pulse,
+  .intro-running .moon-spark,
+  .intro-running .moon-mark,
+  .intro-running .scroll-progress { animation-play-state: paused !important; }
 
   .flip-scene {
     display: none;
@@ -1194,9 +1299,10 @@
 </style>
 </head>
 <body>
-  <!-- v4: 달빛 오프닝 인트로 (세션당 1회 · 탭하면 즉시 스킵) -->
+  <!-- v5: “차라란~” 달빛 오프닝 인트로 (약 2.25초 · 세션당 1회 · 탭하면 즉시 스킵) -->
   <div class="intro-overlay" id="introOverlay" role="button" tabindex="0" aria-label="정담사주 오프닝 — 화면을 누르면 바로 입장">
     <div class="intro-inner">
+      <div class="intro-halo" aria-hidden="true"></div>
       <svg class="intro-moon" viewBox="0 0 100 100" fill="none" aria-hidden="true">
         <defs>
           <radialGradient id="introHalo" cx="50%" cy="50%" r="50%">
@@ -1212,7 +1318,10 @@
         <circle cx="78" cy="42" r="1.3" fill="#D8B46C"/>
         <path d="M84 12 l1.8 4.8 4.8 1.8 -4.8 1.8 -1.8 4.8 -1.8 -4.8 -4.8 -1.8 4.8 -1.8z" fill="#FFF3CF"/>
       </svg>
-      <div class="intro-title">정담사주</div>
+      <div class="intro-title-wrap">
+        <div class="intro-title">정담사주</div>
+        <div class="intro-rule" aria-hidden="true"></div>
+      </div>
       <div class="intro-sub">2027 정미년 정밀 풀이</div>
     </div>
     <div class="intro-skip-hint">탭하면 바로 입장</div>
@@ -2027,16 +2136,29 @@
     function loop(t) {
       rafId = requestAnimationFrame(loop);
       if (paused) return;
-      if (t - lastT < 33) return;
+      if (t - lastT < 16) return; /* v5: 30fps 제한 → 60fps (한 프레임도 건너뛰지 않게) */
       lastT = t;
       draw();
+    }
+
+    function startLoop() {
+      if (rafId || reduceMQ.matches) return;
+      lastT = 0;
+      rafId = requestAnimationFrame(loop);
     }
 
     resize();
     if (reduceMQ.matches) {
       draw();
+    } else if (window.__jdIntroPending) {
+      /* v5: 오프닝이 끝난 뒤에만 별가루 캔버스 루프 시작 → 인트로 60fps 확보 */
+      window.addEventListener("jd:intro-done", function onIntroDone() {
+        window.removeEventListener("jd:intro-done", onIntroDone);
+        startLoop();
+      });
+      setTimeout(startLoop, 2000);
     } else {
-      rafId = requestAnimationFrame(loop);
+      startLoop();
     }
     window.addEventListener("resize", () => {
       resize();
@@ -2183,10 +2305,19 @@
 </script>
 <script>
 (function(){
-  /* v4: 1.4초 달빛 오프닝 — 세션당 1회, 탭/키로 즉시 스킵, 열린 뒤에는 완전히 DOM에서 숨김 */
+  /* v5 “차라란~” 달빛 오프닝 (~2.25초) — 세션당 1회, 탭/키로 즉시 스킵, 열린 뒤에는 완전히 DOM에서 숨김
+     타임라인: 0.0~0.8s 달·후광 상승 → 0.35~1.15s 타이틀 피어오름(자간 축소) → 0.85~1.4s 부제 → 1.15~1.55s 금빛 광선 → 1.55~2.25s 녹아 사라짐 */
   const overlay = document.getElementById("introOverlay");
-  if (!overlay) return;
+  const rootEl = document.documentElement;
+  function releaseBehind() {
+    rootEl.classList.remove("intro-running");
+    try { window.dispatchEvent(new Event("jd:intro-done")); } catch (e) {}
+  }
+  if (!overlay) { releaseBehind(); return; }
   const REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const INTRO_HOLD = 1550; /* 1.55초: 페이드아웃 시작 */
+  const INTRO_FADE = 720;  /* 0.72초 페이드 → 총 약 2.25초 */
+  const SKIP_FADE = 300;   /* 탭 스킵 시 즉시(0.3초) 닫힘 */
   let closed = false;
   let autoTimer = 0;
   let doneTimer = 0;
@@ -2196,31 +2327,33 @@
     overlay.setAttribute("aria-hidden", "true");
     overlay.style.display = "none";
     overlay.style.pointerEvents = "none";
+    releaseBehind();
   }
 
-  function closeIntro() {
+  function closeIntro(isSkip) {
     if (closed) return;
     closed = true;
     clearTimeout(autoTimer);
     clearTimeout(doneTimer);
-    try { sessionStorage.setItem("jd_intro_seen_v4", "1"); } catch (e) {}
+    try { sessionStorage.setItem("jd_intro_seen_v5", "1"); } catch (e) {}
+    if (isSkip) overlay.classList.add("is-skip");
     overlay.classList.add("open");
-    doneTimer = setTimeout(finish, 780);
+    doneTimer = setTimeout(finish, (isSkip ? SKIP_FADE : INTRO_FADE) + 30);
   }
 
-  if (document.documentElement.classList.contains("intro-skip") || REDUCE) {
+  if (rootEl.classList.contains("intro-skip") || REDUCE) {
     closed = true;
     finish();
     return;
   }
 
-  overlay.addEventListener("click", closeIntro);
+  overlay.addEventListener("click", () => closeIntro(true));
   overlay.addEventListener("keydown", (ev) => {
-    if (ev.key === "Enter" || ev.key === " " || ev.key === "Escape") closeIntro();
+    if (ev.key === "Enter" || ev.key === " " || ev.key === "Escape") closeIntro(true);
   });
 
-  /* 문양이 은은히 빛난 뒤 좌우로 스르륵 열림: 총 ~1.4초 */
-  autoTimer = setTimeout(closeIntro, 620);
+  /* 달이 뜨고 타이틀·부제·금빛 광선이 차례로 피어난 뒤 녹아 사라짐: 총 ~2.25초 */
+  autoTimer = setTimeout(() => closeIntro(false), INTRO_HOLD);
 })();
 </script>
 </body>

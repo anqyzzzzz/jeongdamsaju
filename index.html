@@ -910,7 +910,8 @@
   .step-text {
     font-size: 12.5px;
     color: var(--muted);
-    line-height: 1.4;
+    line-height: 1.45;
+    word-break: keep-all;
   }
 
   .foot {
@@ -1066,6 +1067,7 @@
     transform: translate(-50%, 110px);
     width: calc(100% - 28px);
     max-width: 440px;
+    overflow: hidden;
     padding: 13px 18px;
     border-radius: 999px;
     background: linear-gradient(135deg, #E2C07A, #C99D4E);
@@ -1182,7 +1184,7 @@
     }
   }
 
-  .hook-btn, .product, .sticky-cta, .btn-primary {
+  .hook-btn, .product, .btn-primary {
     position: relative;
     overflow: hidden;
   }
@@ -2073,15 +2075,15 @@
       <div class="steps">
         <div class="step">
           <div class="step-num">01</div>
-          <div class="step-text">상세 신청서 작성 & 리포트 선택</div>
+          <div class="step-text">상세 신청서 작성<br>&amp; 리포트 선택</div>
         </div>
         <div class="step">
           <div class="step-num">02</div>
-          <div class="step-text">토스·계좌이체로 입금 (입금 확인 메일)</div>
+          <div class="step-text">토스·계좌이체 입금<br>(입금 확인 메일)</div>
         </div>
         <div class="step">
           <div class="step-num">03</div>
-          <div class="step-text">맞춤 리포트 24시간 내 이메일 발송</div>
+          <div class="step-text">맞춤 리포트<br>24시간 내 발송</div>
         </div>
       </div>
     </section>
@@ -2094,7 +2096,7 @@
       <div class="review-empty">
         <div class="review-quote" aria-hidden="true">“</div>
         <p class="review-lead">정담사주는 가짜 후기를 적지 않습니다. 리포트가 도착한 이메일에 한 줄 솔직 후기를 답장으로 남겨 주시면, 감사 선물로 <span class="review-off">추가 질문 1개에 무료로 답변</span> 드리며 이곳에 차곡차곡 기록됩니다.</p>
-        <p class="review-sub">아직 첫 후기가 쌓이는 중이에요. 솔직한 한마디가 다음 분께 가장 큰 도움이 됩니다.</p>
+        <p class="review-sub">받으신 뒤 편하게 한 줄만 남겨 주세요.<br>솔직한 후기만 그대로 모아 둘게요.</p>
         <!-- 추후 구글폼·네이버폼 URL을 받으면 아래 버튼의 href만 채우고 hidden 속성만 지우면 바로 연결됩니다 -->
         <a class="btn-review" id="reviewFormBtn" href="#" target="_blank" rel="noopener" hidden>후기 남기기 →</a>
       </div>
